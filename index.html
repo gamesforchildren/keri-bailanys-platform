@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf7ff">
+  <title>Кері байланыс — Біздің сабақ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true"><span>✦</span></div>
+      <div class="top-actions">
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Дыбысты қосу/өшіру" title="Дыбыс">♫</button>
+        <button class="icon-button settings-button" id="teacher-open" type="button" aria-label="Мұғалім баптаулары" title="Мұғалімге">⚙</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow"></p>
+      <br>
+      <h1>КЕРІ БАЙЛАНЫС</h1>
+      <p class="subtitle">Өзіңе сәйкес кейіпкерді таңда!</p>
+      <div class="status-line"><span class="status-dot" id="status-dot"></span><span id="vote-status">Дауыс беру ашық</span></div>
+    </section>
+
+    <section class="cards-grid" aria-label="Кері байланыс таңдаулары">
+      <article class="feedback-card card-blue" data-category="0">
+        <div class="card-heading"><span class="category-icon">☁</span><h2>ТҮСІНБЕДІМ</h2></div>
+        <div class="card-content">
+          <button class="character-button" type="button" data-vote="0" aria-label="Түсінбедім таңдау">
+            <span class="character-glow"></span>
+            <img class="character-image" src="assets/characters/character-1.png" data-fallback="assets/characters/character-1.svg" alt="Көк кейіпкер">
+            
+          </button>
+          <div class="jar-wrap">
+            <div class="jar-lid"></div>
+            <div class="jar" id="jar-1" aria-label="Түсінбедім жетондары">
+              <div class="jar-shine"></div>
+              <canvas class="jar-canvas" id="canvas-1" aria-hidden="true"></canvas>
+              <div class="jar-base"></div>
+            </div>
+            <div class="jar-shadow"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="feedback-card card-pink" data-category="1">
+        <div class="card-heading"><span class="category-icon">♡</span><h2>СҰРАҒЫМ БАР</h2></div>
+        <div class="card-content">
+          <button class="character-button" type="button" data-vote="1" aria-label="Сұрағым бар таңдау">
+            <span class="character-glow"></span>
+            <img class="character-image" src="assets/characters/character-2.png" data-fallback="assets/characters/character-2.svg" alt="Қызғылт кейіпкер">
+            
+          </button>
+          <div class="jar-wrap">
+            <div class="jar-lid"></div>
+            <div class="jar" id="jar-2" aria-label="Сұрағым бар жетондары">
+              <div class="jar-shine"></div>
+              <canvas class="jar-canvas" id="canvas-2" aria-hidden="true"></canvas>
+              <div class="jar-base"></div>
+            </div>
+            <div class="jar-shadow"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="feedback-card card-yellow" data-category="2">
+        <div class="card-heading"><span class="category-icon">☀</span><h2>ТҮСІНДІМ</h2></div>
+        <div class="card-content">
+          <button class="character-button" type="button" data-vote="2" aria-label="Түсіндім таңдау">
+            <span class="character-glow"></span>
+            <img class="character-image" src="assets/characters/character-3.png" data-fallback="assets/characters/character-3.svg" alt="Сары кейіпкер">
+            
+          </button>
+          <div class="jar-wrap">
+            <div class="jar-lid"></div>
+            <div class="jar" id="jar-3" aria-label="Түсіндім жетондары">
+              <div class="jar-shine"></div>
+              <canvas class="jar-canvas" id="canvas-3" aria-hidden="true"></canvas>
+              <div class="jar-base"></div>
+            </div>
+            <div class="jar-shadow"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+    <footer class="footer-note"><span>✦</span>  <span>✦</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="teacher-modal" hidden>
+    <section class="teacher-panel" role="dialog" aria-modal="true" aria-labelledby="teacher-title">
+      <div class="panel-header">
+        <div><p class="panel-kicker">БАСҚАРУ ОРТАЛЫҒЫ</p><h2 id="teacher-title">Мұғалім панелі</h2></div>
+        <button class="close-button" id="teacher-close" type="button" aria-label="Жабу">×</button>
+      </div>
+      <div class="panel-status"><span class="status-dot" id="panel-status-dot"></span><span id="panel-status-text">Дауыс беру ашық</span></div>
+      <div class="panel-actions">
+        <button class="action-button primary" id="start-voting" type="button">▶ Дауыс беруді бастау</button>
+        <button class="action-button secondary" id="finish-voting" type="button">Ⅱ Дауыс беруді аяқтау</button>
+        <button class="action-button secondary" id="show-results" type="button">▤ Нәтижелерді көрсету</button>
+        <button class="action-button secondary" id="panel-sound" type="button">♫ Дыбысты қосу / өшіру</button>
+        <button class="action-button danger" id="clear-votes" type="button">↺ Барлық банкілерді тазарту</button>
+      </div>
+      <p class="panel-tip">Кеңес: балалар жетондарды өз кейіпкерін басу арқылы жинайды. Нәтижені көру үшін дауыс беруді аяқтаңыз.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="results-modal" hidden>
+    <section class="results-panel" role="dialog" aria-modal="true" aria-labelledby="results-title">
+      <div class="panel-header">
+        <div><p class="panel-kicker">САБАҚ ҚОРЫТЫНДЫСЫ</p><h2 id="results-title">Дауыс беру нәтижелері</h2></div>
+        <button class="close-button" id="results-close" type="button" aria-label="Жабу">×</button>
+      </div>
+      <div class="result-list" id="result-list"></div>
+      <p class="results-total" id="results-total"></p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/teacher.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
